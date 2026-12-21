@@ -230,6 +230,28 @@
   .gcard li b a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .gcard li b a:hover { text-decoration-thickness: 2px; }
 
+  /* 개인 프로젝트 */
+  .dg-stack { flex-direction: column; }
+  .dg-stack .dg-box { flex: 0 0 auto; }
+  .dg-stack .dg-arrow { width: auto; height: 22px; }
+  .dg-stack .dg-arrow::before { content: "↓"; }
+  .dg-arrow.dg-dash::before { content: ""; width: 0; height: 22px; border-left: 2px dashed var(--subtle); }
+  .dg-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dg-box.dg-planned { border-style: dashed; color: var(--muted); }
+  .proj-two { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .proj-two { grid-template-columns: 1fr; } }
+  .proj-img { display: block; margin-top: 20px; text-decoration: none; }
+  .proj-img img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .proj-img small { display: block; margin-top: 8px; font-size: 13px; color: var(--subtle); }
+  .proj-two .case { display: flex; flex-direction: column; }
+  .proj-two .links { margin-top: auto; padding-top: 24px; }
+  .dg-money { gap: 0; }
+  .dg-money .dg-flow { margin-top: 0; }
+  .dg-money .dg-row2 .dg-box { flex: 1 0 auto; }
+  .dg-money .dg-row2 .dg-arrow { height: 26px; }
+  .dg-money .dg-row2 .dg-dash::before { height: 26px; }
+  @media (max-width: 360px) { nav ul { gap: 16px; } }
+
   /* etc */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
@@ -269,9 +291,8 @@
     <ul>
       <li><a href="#cases">핵심 사례</a></li>
       <li><a href="#experience">이력</a></li>
+      <li><a href="#projects">프로젝트</a></li>
       <li><a href="#skills">기술</a></li>
-      <!-- 토이 프로젝트 추가 시 주석 해제 -->
-      <!-- <li><a href="#projects">프로젝트</a></li> -->
       <li><a href="#about">학력·자격</a></li>
     </ul>
     <button type="button" class="nav-cta" data-copy-email title="클릭하면 메일 주소가 복사됩니다">연락하기</button>
@@ -585,6 +606,86 @@
   </div>
 </section>
 
+<!-- ============ 개인 프로젝트 ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>개인 프로젝트</h2>
+      <p>업무 밖에서 직접 기획하고 만든 프로젝트입니다.</p>
+    </div>
+
+    <div class="cases">
+      <article class="case">
+        <div class="case-top">
+          <span class="tag">개인 프로젝트</span>
+          <span class="tag gray">2026.03 – 2026.05</span>
+          <span class="tag gray">Java · Spring Boot · Next.js</span>
+        </div>
+        <h3>ABSES: 차대변이 맞지 않으면 저장되지 않는 회계 시스템</h3>
+        <a class="proj-img" href="assets/abses_balance_check.png" target="_blank" rel="noopener">
+          <img src="assets/abses_balance_check.png" alt="차변과 대변이 일치하지 않아 저장 버튼이 비활성화된 전표 입력 화면" width="1553" height="763" loading="lazy">
+          <small>차변만 입력한 상태라 저장 버튼이 비활성화된 화면 · 누르면 크게 보기</small>
+        </a>
+        <dl class="flow">
+          <dt>목적</dt><dd>재경관리사·세무사 수험 때 익힌 회계 지식으로 만든 복식부기 전표 관리 시스템입니다. 단순 CRUD를 넘어, 차변과 대변이 일치하는 전표만 저장되도록 정합성을 핵심 원칙으로 설계했습니다.</dd>
+          <dt>구현</dt><dd><ul><li>차대변 불일치, 0원 전표, 없는 계정과목을 서비스 계층에서 검증</li><li>전표 ID를 먼저 페이징한 뒤 분개를 한 번에 조회해 메모리 페이징과 N+1 문제 방지</li><li>같은 달의 감가상각은 한 번만 실행되도록 제한</li></ul></dd>
+        </dl>
+        <div class="result">잘못된 전표를 저장 전에 차단하고, 전표에서 시산표·재무상태표·손익계산서까지 집계</div>
+      </article>
+    </div>
+
+    <div class="proj-two">
+      <article class="case">
+        <div class="case-top">
+          <span class="tag">개인 프로젝트</span>
+          <span class="tag gray">2024.05 – 2025.05</span>
+          <span class="tag gray">Spring Boot · React · AWS</span>
+        </div>
+        <h3>Milkys: 밴드 합주 일정과 녹음을 관리하는 그룹웨어</h3>
+        <dl class="flow">
+          <dt>목적</dt><dd>합주 일정 조율, 녹음 버전 관리, 추천을 통한 합주곡 선정을 한곳에 모았습니다. 밴드 멤버 5명을 위해 기획부터 배포까지 혼자 맡았습니다.</dd>
+          <dt>구현</dt><dd><ul><li>곡·게시판·갤러리·녹음이 댓글·추천 테이블을 함께 쓰도록 설계</li><li>조회수를 DB에서 바로 증가시켜 동시 요청 시 누락 방지</li></ul></dd>
+          <dt>배운 점</dt><dd>음원 저장 비용이 커져 서비스를 종료했고, 설계 단계에서 저장 용량과 비용을 먼저 따져야 한다는 점을 배웠습니다.</dd>
+        </dl>
+        <div class="links">
+          <a class="btn" href="https://github.com/luke-sage-kim/Milkys" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="tag">개인 프로젝트</span>
+          <span class="tag gray">2026.11 – 진행 중</span>
+          <span class="tag gray">Python · Google Sheets</span>
+        </div>
+        <h3>Money_Log: 뱅크샐러드 내역으로 만드는 자동 가계부</h3>
+        <dl class="flow">
+          <dt>목적</dt><dd>지출을 한 건씩 입력하는 번거로움을 없애려고 만든 개인용 자동화 도구입니다.</dd>
+          <dt>구현</dt><dd><ul><li>지출내역 CSV를 Python으로 가공해 스프레드시트로 전송</li><li>뱅크샐러드 분류를 내 가계부 계정으로 자동 매핑</li></ul></dd>
+          <dt>예정</dt><dd>지출내역 메일을 받으면 자동 실행</dd>
+        </dl>
+        <figure class="diagram dg-money" role="img" aria-label="뱅크샐러드 CSV와 예정된 Gmail 트리거가 Python으로 연결되고, Python 처리 결과가 Google Sheets로 전송되는 구조">
+          <div class="dg-row2">
+            <div class="dg-flow dg-stack">
+              <span class="dg-box">뱅크샐러드 CSV</span>
+              <span class="dg-arrow"></span>
+            </div>
+            <div class="dg-flow dg-stack">
+              <span class="dg-box dg-planned">Gmail 트리거<small>예정</small></span>
+              <span class="dg-arrow dg-dash"></span>
+            </div>
+          </div>
+          <div class="dg-flow dg-stack">
+            <span class="dg-box">Python<small>읽기 · 전처리 · 전송</small></span>
+            <span class="dg-arrow"></span>
+            <span class="dg-box">Google Sheets<small>계정 매핑 · 가계부</small></span>
+          </div>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 기술 ============ -->
 <section id="skills">
   <div class="wrap">
@@ -601,36 +702,6 @@
     </div>
   </div>
 </section>
-
-<!-- ============ 토이 프로젝트 (나중에 추가) ============
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>개인 프로젝트</h2>
-      <p>업무 밖에서 만든 프로젝트입니다.</p>
-    </div>
-    <div class="cases">
-      <article class="case">
-        <div class="case-top">
-          <span class="tag">개인 프로젝트</span>
-          <span class="tag gray">2026</span>
-          <span class="tag gray">Spring Boot · Redis</span>
-        </div>
-        <h3>프로젝트 이름</h3>
-        <dl class="flow">
-          <dt>목적</dt><dd>왜 만들었는지 한두 문장</dd>
-          <dt>구현</dt><dd><ul><li>핵심 기능 또는 기술적 포인트</li><li>고민했던 설계 결정</li></ul></dd>
-        </dl>
-        <div class="result">결과 또는 배운 점</div>
-        <div class="links">
-          <a class="btn" href="https://github.com/luke-sage-kim/REPO" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="#" target="_blank" rel="noopener">Demo ↗</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-============================================== -->
 
 <!-- ============ 학력 · 자격 ============ -->
 <section id="about">
