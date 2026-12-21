@@ -15,7 +15,7 @@
     --surface: #ffffff;
     --text: #1c1917;
     --muted: #57534e;
-    --subtle: #a8a29e;
+    --subtle: #78716c;
     --line: #e7e5e4;
     --accent: #0f766e;
     --accent-soft: #ccfbf1;
@@ -30,7 +30,7 @@
       --surface: #1c1917;
       --text: #f5f5f4;
       --muted: #a8a29e;
-      --subtle: #78716c;
+      --subtle: #928b84;
       --line: #292524;
       --accent: #2dd4bf;
       --accent-soft: #134e4a;
@@ -50,6 +50,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
   /* nav */
@@ -69,7 +70,7 @@
   nav .logo .role { font-size: 14px; font-weight: 400; color: var(--muted); }
   nav .logo .role::before { content: "·"; margin-right: 8px; color: var(--subtle); }
   nav ul { display: flex; align-items: center; gap: 24px; list-style: none; margin-left: auto; }
-  nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; display: flex; align-items: center; min-height: 40px; }
   nav ul a:hover { color: var(--accent); }
   nav .nav-cta {
     flex: none; margin-left: 32px; padding: 6px 14px; border-radius: 999px;
@@ -105,6 +106,7 @@
   .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 16px; }
   .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.3; letter-spacing: -0.03em; font-weight: 800; }
   .hero h1 em { font-style: normal; color: var(--accent); }
+  @media (max-width: 480px) { .hero h1 { font-size: clamp(23px, 7.2vw, 30px); } }
   .hero .lead { margin-top: 24px; max-width: 680px; color: var(--muted); font-size: 18px; }
   /* mobile hero: 사진 + 프로필 텍스트를 한 행으로 (같은 img를 grid로 재배치) */
   @media (max-width: 720px) {
@@ -148,9 +150,6 @@
   .gcard li b { display: block; color: var(--accent); font-size: 17px; letter-spacing: -0.01em; }
   .gcard .more { margin-top: auto; padding-top: 14px; font-size: 13px; color: var(--subtle); }
   @media (max-width: 860px) { .glance { grid-template-columns: 1fr; } }
-    .metric:last-child { grid-column: span 2; }
-  }
-  .metric span { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 
   /* sections */
   section { padding: 72px 0; border-top: 1px solid var(--line); }
@@ -195,7 +194,7 @@
   /* skills */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .skill h4 { font-size: 14px; color: var(--subtle); margin-bottom: 10px; font-weight: 600; }
+  .skill h3 { font-size: 14px; color: var(--subtle); margin-bottom: 10px; font-weight: 600; }
   .skill p { font-size: 15px; }
 
   /* etc */
@@ -226,7 +225,7 @@
   .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .25s, transform .25s; }
   .toast.manual { pointer-events: auto; user-select: text; }
   .toast b { font-weight: 700; user-select: all; }
-  @media (prefers-reduced-motion: reduce) { .toast, .toast.show { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast, .toast.show { transition: none; } }
 </style>
 </head>
 <body>
@@ -256,7 +255,7 @@
       <div class="badges"><span class="tag gray">Java / Spring</span><span class="tag gray">서울·경기 근무 가능</span></div>
     </div>
     <p class="eyebrow">Backend Developer · Java / Spring</p>
-    <h1>장애 복구에서 멈추지 않고,<br><em>재발하지 않는 구조</em>를 만드는<br>백엔드 개발자 김명현입니다.</h1>
+    <h1>장애 복구에서 멈추지&nbsp;않고,<br><em>재발하지 않는 구조</em>를&nbsp;만드는<br>백엔드 개발자&nbsp;김명현입니다.</h1>
     <p class="lead">
       보험 문서 자동화 솔루션, 30개국에 서비스하는 모바일 RPG 게임 서버, 대기업 사내 AX 서비스(RAG 챗봇·AI Agent)까지
       서로 다른 세 도메인에서 개발과 운영을 맡아 왔습니다. 장애가 나면 먼저 서비스를 살리고, 원인을 코드 수준까지 추적한 뒤,
@@ -548,12 +547,12 @@
       <h2>기술</h2>
     </div>
     <div class="skills">
-      <div class="skill"><h4>Backend</h4><p>Java, Spring Boot, JPA, MyBatis, Python, REST API, Protocol Buffers</p></div>
-      <div class="skill"><h4>Database · Search</h4><p>MySQL, Oracle, Redis, MongoDB, PostgreSQL, OpenSearch / Elasticsearch</p></div>
-      <div class="skill"><h4>AI</h4><p>RAG, LLM 연동(GPT, Gemini), 임베딩 모델, 프롬프트 설계, OCR</p></div>
-      <div class="skill"><h4>Frontend</h4><p>React, Next.js, JavaScript</p></div>
-      <div class="skill"><h4>Infra · DevOps</h4><p>AWS(EC2, EBS, RDS), Docker, Jenkins, GitHub Actions, ELK Stack</p></div>
-      <div class="skill"><h4>Tools · Security</h4><p>Git, Sparrow(보안 진단), Selenium, DBeaver</p></div>
+      <div class="skill"><h3>Backend</h3><p>Java, Spring Boot, JPA, MyBatis, Python, REST API, Protocol Buffers</p></div>
+      <div class="skill"><h3>Database · Search</h3><p>MySQL, Oracle, Redis, MongoDB, PostgreSQL, OpenSearch / Elasticsearch</p></div>
+      <div class="skill"><h3>AI</h3><p>RAG, LLM 연동(GPT, Gemini), 임베딩 모델, 프롬프트 설계, OCR</p></div>
+      <div class="skill"><h3>Frontend</h3><p>React, Next.js, JavaScript</p></div>
+      <div class="skill"><h3>Infra · DevOps</h3><p>AWS(EC2, EBS, RDS), Docker, Jenkins, GitHub Actions, ELK Stack</p></div>
+      <div class="skill"><h3>Tools · Security</h3><p>Git, Sparrow(보안 진단), Selenium, DBeaver</p></div>
     </div>
   </div>
 </section>
@@ -591,6 +590,9 @@
 <!-- ============ 학력 · 자격 ============ -->
 <section id="about">
   <div class="wrap">
+    <div class="sec-head">
+      <h2>학력 · 자격</h2>
+    </div>
     <div class="two">
       <div>
         <h3 class="small">자격증</h3>
