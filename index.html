@@ -196,6 +196,12 @@
   .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
   .skill h3 { font-size: 14px; color: var(--subtle); margin-bottom: 10px; font-weight: 600; }
   .skill p { font-size: 15px; }
+  .other-cases { margin-top: 12px; }
+  .case-detail summary { margin-top: 16px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent); }
+  .case-detail .flow { margin-top: 12px; }
+  .case-link { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .gcard li b a { color: inherit; text-decoration: none; }
+  .gcard li b a:hover { text-decoration: underline; }
 
   /* etc */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -275,29 +281,29 @@
       <span>개발 경력 약 4년 · 3개 도메인</span>
     </div>
     <div class="glance">
-      <a class="gcard" href="#job-ai">
+      <article class="gcard">
         <span class="period">2026.03 – 현재</span>
         <h3>사내 AX 서비스</h3>
         <span class="org">㈜아이티오솔루션 · 대기업 AX조직 파견</span>
         <ul>
           <li><b>9종 단독 운영</b>RAG 챗봇·AI Agent 등 사내 AX 서비스를 인수인계 후 혼자 운영</li>
-          <li><b>OOM 장애 재발 0건</b>챗봇 전체를 멈춘 장애를 근본 원인부터 해결</li>
+          <li><b><a href="#case-oom">OOM 장애 재발 0건</a></b>챗봇 전체를 멈춘 장애를 근본 원인부터 해결</li>
           <li><b>취약점 2,300건 조치</b>14개 프로젝트 전수 점검, High 등급 전량 해소</li>
         </ul>
-        <span class="more">자세히 보기 ↓</span>
-      </a>
-      <a class="gcard" href="#job-game">
+        <a class="more" href="#job-ai">자세히 보기 ↓</a>
+      </article>
+      <article class="gcard">
         <span class="period">2025.08 – 2026.03</span>
         <h3>글로벌 모바일 RPG 게임 서버</h3>
         <span class="org">㈜하이브로 · 라이브본부</span>
         <ul>
-          <li><b>로그인 장애 2시간 내 복구</b>전 세계 유저 로그인 불가 장애, 정석 해법은 3일 이상</li>
-          <li><b>DB 쓰기 30% 감소</b>DB 서버 다운 원인을 찾아 저장 구조 개선</li>
+          <li><b><a href="#case-fcm">로그인 장애 2시간 내 복구</a></b>전 세계 유저 로그인 불가 장애, 정석 해법은 3일 이상</li>
+          <li><b><a href="#case-db">DB 쓰기 30% 감소</a></b>DB 서버 다운 원인을 찾아 저장 구조 개선</li>
           <li><b>PvP 콘텐츠 서버 단독 개발</b>점수 알고리즘·진영 채팅·랭킹 보상</li>
         </ul>
-        <span class="more">자세히 보기 ↓</span>
-      </a>
-      <a class="gcard" href="#job-insurance">
+        <a class="more" href="#job-game">자세히 보기 ↓</a>
+      </article>
+      <article class="gcard">
         <span class="period">2023.08 – 2025.07</span>
         <h3>보험 문서 자동화 솔루션</h3>
         <span class="org">㈜메인라인 · 솔루션1팀</span>
@@ -306,8 +312,8 @@
           <li><b>분석 시간 3시간 → 5분</b>약관 602건을 16개 패턴으로 공통화</li>
           <li><b>매칭 정확도 95% 이상</b>보종별 데이터 자동 추출</li>
         </ul>
-        <span class="more">자세히 보기 ↓</span>
-      </a>
+        <a class="more" href="#job-insurance">자세히 보기 ↓</a>
+      </article>
     </div>
   </div>
 </header>
@@ -319,17 +325,18 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>핵심 문제 해결 사례</h2>
+      <p>장애와 성능 문제를 원인부터 해결한 대표 사례입니다.</p>
     </div>
 
     <div class="cases">
-
-      <article class="case">
+      <article class="case" id="case-oom">
         <div class="case-top">
           <span class="tag">장애 대응</span>
           <span class="tag gray">사내 AX 서비스 · 2026</span>
           <span class="tag gray">Java · OpenSearch</span>
         </div>
         <h3>RAG 지식챗봇 대용량 업로드 OOM 장애 해결</h3>
+        <div class="result">180MB 이상에서 실패하던 업로드를 300MB 이상까지 정상 처리 · 이후 동일 장애 재발 0건</div>
         <dl class="flow">
           <dt>문제</dt>
           <dd>지식 문서 업로드 중 OOM이 발생해 챗봇 서비스 전체가 응답하지 않음. 즉시 재기동으로 복구한 뒤 근본 원인 분석에 착수.</dd>
@@ -343,16 +350,15 @@
             </ul>
           </dd>
         </dl>
-        <div class="result">180MB 이상에서 실패하던 업로드를 300MB 이상까지 정상 처리 · 이후 동일 장애 재발 0건</div>
       </article>
-
-      <article class="case">
+      <article class="case" id="case-fcm">
         <div class="case-top">
           <span class="tag">장애 대응</span>
           <span class="tag gray">모바일 RPG 게임 서버 · 2025</span>
           <span class="tag gray">Java · FCM · OAuth2</span>
         </div>
         <h3>FCM 인증 방식 변경으로 발생한 글로벌 로그인 장애 2시간 내 복구</h3>
+        <div class="result">장애 발생 후 2시간 내 전체 복구</div>
         <dl class="flow">
           <dt>문제</dt>
           <dd>Google FCM Legacy API 지원 종료로 로그인 과정의 푸시 토큰 등록이 실패해 전 세계 유저가 로그인하지 못하는 장애 발생.</dd>
@@ -361,16 +367,15 @@
           <dt>판단·조치</dt>
           <dd>인증 기능만 별도 서버로 분리 구현해 기존 서버의 변경 범위를 최소화. "지금 서비스를 살리면서도 이후 정상 구조로 되돌릴 수 있는 해법"을 기준으로 선택.</dd>
         </dl>
-        <div class="result">장애 발생 후 2시간 내 전체 복구</div>
       </article>
-
-      <article class="case">
+      <article class="case" id="case-db">
         <div class="case-top">
           <span class="tag">성능 개선</span>
           <span class="tag gray">모바일 RPG 게임 서버 · 2025</span>
           <span class="tag gray">MySQL · Redis · ELK</span>
         </div>
         <h3>DB 서버 다운 원인 분석과 서버 성능·데이터 정합성 개선</h3>
+        <div class="result">DB 쓰기 30% 감소 · 로그인 호출 8회 → 1회 · 서버 메모리 30% 감소 · Kibana 필드 3,000개 → 700개</div>
         <dl class="flow">
           <dt>문제</dt>
           <dd>DB 서버 다운과 높은 부하, 로그 인덱스 필드가 끝없이 늘어나는 문제가 함께 발생.</dd>
@@ -386,16 +391,19 @@
             </ul>
           </dd>
         </dl>
-        <div class="result">DB 쓰기 30% 감소 · 로그인 호출 8회 → 1회 · 서버 메모리 30% 감소 · Kibana 필드 3,000개 → 700개</div>
       </article>
 
-      <article class="case">
+      <h3 class="small other-cases">다른 사례</h3>
+      <article class="case" id="case-offboarding">
         <div class="case-top">
           <span class="tag">기획 → 배포 단독 수행</span>
           <span class="tag gray">사내 AX 서비스 · 2026</span>
           <span class="tag gray">Java · React</span>
         </div>
         <h3>퇴사자 계정·리소스 처리 기능을 기획부터 배포까지 단독 수행</h3>
+        <div class="result">방치 리소스 204건 전량 이관 · 수작업 요청 업무를 관리자 화면에서 직접 처리하도록 전환</div>
+        <details class="case-detail">
+          <summary>문제·조치 보기</summary>
         <dl class="flow">
           <dt>문제</dt>
           <dd>퇴사자가 소유한 챗봇과 지식 문서 204건이 관리 주체 없이 방치됨. 처리는 수작업 요청에 의존.</dd>
@@ -409,16 +417,18 @@
             </ul>
           </dd>
         </dl>
-        <div class="result">방치 리소스 204건 전량 이관 · 수작업 요청 업무를 관리자 화면에서 직접 처리하도록 전환</div>
+        </details>
       </article>
-
-      <article class="case">
+      <article class="case" id="case-probability">
         <div class="case-top">
           <span class="tag">검증 체계</span>
           <span class="tag gray">모바일 RPG 게임 서버 · 2025</span>
           <span class="tag gray">Java</span>
         </div>
         <h3>확률형 성장 콘텐츠 설계와 100만 회 시뮬레이션 확률 검증 API 구축</h3>
+        <div class="result">공지 확률과 실제 분포가 오차 범위 내에서 일치함을 배포 전 검증하는 체계 확립</div>
+        <details class="case-detail">
+          <summary>문제·조치 보기</summary>
         <dl class="flow">
           <dt>배경</dt>
           <dd>확률형 아이템 정보 공개 의무에 따라 공지 확률과 실제 분포가 일치함을 보장해야 함.</dd>
@@ -431,16 +441,18 @@
             </ul>
           </dd>
         </dl>
-        <div class="result">공지 확률과 실제 분포가 오차 범위 내에서 일치함을 배포 전 검증하는 체계 확립</div>
+        </details>
       </article>
-
-      <article class="case">
+      <article class="case" id="case-crawling">
         <div class="case-top">
           <span class="tag">안정화 · LLM</span>
           <span class="tag gray">사내 AX 서비스 · 2026</span>
           <span class="tag gray">Python · Selenium · LLM</span>
         </div>
         <h3>뉴스 크롤링 서비스 안정화와 LLM 기반 관련성 판별 파이프라인</h3>
+        <div class="result">비정상 외부 통신 2분당 21건 → 0건 · 업로드 실패율 50% 감소 · 검수 시간 10분 → 1분 (판별 정확도 99%, 검수 샘플 2,000건 기준)</div>
+        <details class="case-detail">
+          <summary>문제·조치 보기</summary>
         <dl class="flow">
           <dt>문제</dt>
           <dd>관계사 보안팀의 외부 트래픽 차단 경보, 기사 1건의 예외로 전체 업로드가 취소되는 구조, 수작업 뉴스 검수.</dd>
@@ -453,9 +465,8 @@
             </ul>
           </dd>
         </dl>
-        <div class="result">비정상 외부 통신 2분당 21건 → 0건 · 업로드 실패율 50% 감소 · 검수 시간 10분 → 1분 (판별 정확도 99%, 검수 샘플 2,000건 기준)</div>
+        </details>
       </article>
-
     </div>
   </div>
 </section>
@@ -474,8 +485,8 @@
         <h3>사내 AX 서비스 개발·운영</h3>
         <p class="summary">RAG 지식챗봇, AI Agent 4종, 뉴스 크롤링 WAS, LLM 리포트 메일링, 사내 포털 등 AX 서비스 9종을 인수인계 후 단독 운영</p>
         <ul>
-          <li>RAG 지식챗봇 OOM 장애 근본 해결, 업로드 한도 <strong>180MB → 300MB+</strong></li>
-          <li>퇴사자 리소스 처리 기능 기획·개발·배포 단독 수행, 방치 리소스 <strong>204건</strong> 전량 이관</li>
+          <li>RAG 지식챗봇 OOM 장애 근본 해결, 업로드 한도 <strong>180MB → 300MB+</strong> <a class="case-link" href="#case-oom">사례 보기</a></li>
+          <li>퇴사자 리소스 처리 기능 기획·개발·배포 단독 수행, 방치 리소스 <strong>204건</strong> 전량 이관 <a class="case-link" href="#case-offboarding">사례 보기</a></li>
           <li>Sparrow로 14개 프로젝트 전수 점검, 취약점 <strong>2,300건</strong> 조치(High 전량 해소). Spring Boot·Tomcat·Next.js·Python 3.10 → 3.13 업그레이드와 의존성 충돌 해결</li>
           <li>멀티턴 후속 질문 오답 개선(이전 질문 검색 메타데이터를 컨텍스트에 포함), 금칙어 필터 오탐 제거 및 초성 우회 탐지 추가</li>
           <li>정적 HTML 기반 AI Agent 소개 사이트를 React로 전환, 콘텐츠를 JSON으로 분리하고 PR 빌드 시 자동 검증 도입 → 에이전트 <strong>28개</strong> 등록, 월 평균 방문자 150명</li>
@@ -493,7 +504,7 @@
         <h3>글로벌 모바일 RPG 게임 서버 개발·운영</h3>
         <p class="summary">30개국 언어로 서비스하는 모바일 RPG의 신규 콘텐츠 개발, 라이브 장애 대응, 성능 개선, AWS 인프라 운영</p>
         <ul>
-          <li>FCM 인증 방식 변경으로 인한 글로벌 로그인 장애를 인증 서버 분리로 <strong>2시간 내</strong> 복구</li>
+          <li>FCM 인증 방식 변경으로 인한 글로벌 로그인 장애를 인증 서버 분리로 <strong>2시간 내</strong> 복구 <a class="case-link" href="#case-fcm">사례 보기</a></li>
           <li>진영 대전 PvP 콘텐츠 서버 단독 개발: 제로섬 점수 알고리즘, Protocol Buffers 기반 진영 채팅, 주간 랭킹 보상 자동 지급(보상 누락 문의 <strong>30건 → 0건</strong>)</li>
           <li>EBS gp2 → gp3 전환으로 EBS 비용 <strong>약 15%</strong> 절감, RDS MySQL 8.0 → 8.4 업그레이드, 레거시 ELK 이전(로그 150GB)</li>
           <li>오래된 콘텐츠 데이터 주간 백업·삭제 스케줄러로 Redis 메모리 <strong>20%</strong> 확보</li>
@@ -686,6 +697,17 @@
       showToast(EMAIL + ' 복사됨', 2000);
     });
   }
+
+  function openCaseFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    var d = el && (el.closest('details') || el.querySelector('details'));
+    if (!d) return;
+    if (!d.open) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openCaseFromHash);
+  window.addEventListener('load', openCaseFromHash); // 브라우저의 해시 스크롤 뒤에 다시 맞춤
 
   document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
     btn.addEventListener('click', function () { copyEmail(btn); });
