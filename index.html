@@ -196,6 +196,18 @@
   .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
   .skill h3 { font-size: 14px; color: var(--subtle); margin-bottom: 10px; font-weight: 600; }
   .skill p { font-size: 15px; }
+  /* diagrams: 인라인 SVG, 색은 테마 변수만 사용 */
+  .diagram { margin: 20px 0 0; }
+  .diagram svg { display: block; width: 100%; max-width: 260px; height: auto; overflow: visible; }
+  .dg-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .dg-box.dg-warn { stroke: var(--warn); }
+  .dg-box.dg-accent { stroke: var(--accent); stroke-width: 2; }
+  .dg-text { fill: var(--text); font-size: 14px; font-weight: 700; }
+  .dg-hl-text { fill: var(--accent); font-size: 14px; font-weight: 700; }
+  .dg-sub { fill: var(--muted); font-size: 14px; }
+  .dg-warn-text { fill: var(--warn); font-size: 14px; font-weight: 700; }
+  .dg-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .dg-arrowhead { fill: var(--muted); }
   .other-cases { margin-top: 12px; }
   .case-detail summary { margin-top: 16px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent); }
   .case-detail .flow { margin-top: 12px; }
@@ -337,6 +349,38 @@
         </div>
         <h3>RAG 지식챗봇 대용량 업로드 OOM 장애 해결</h3>
         <div class="result">180MB 이상에서 실패하던 업로드를 300MB 이상까지 정상 처리 · 이후 동일 장애 재발 0건</div>
+        <figure class="diagram">
+          <svg viewBox="0 0 240 372" role="img" aria-labelledby="oom-fig-title oom-fig-desc">
+            <title id="oom-fig-title">OOM 사례의 변경 전과 변경 후 흐름</title>
+            <desc id="oom-fig-desc">변경 전: 전체 청크를 한 번에 요청해 OpenSearch에 적재하면 Heap이 급증한다. 변경 후: 전체 청크를 최대 200건씩 분할해 요청하면 메모리 사용량에 상한이 생긴다.</desc>
+            <defs>
+              <marker id="oom-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"/>
+              </marker>
+            </defs>
+            <text class="dg-warn-text" x="4" y="16">변경 전</text>
+            <rect class="dg-box dg-warn" x="30" y="26" width="180" height="36" rx="10"/>
+            <text class="dg-text" x="120" y="44" text-anchor="middle" dominant-baseline="middle">전체 청크</text>
+            <path class="dg-line" d="M120 62 L120 74" marker-end="url(#oom-arr)"/>
+            <rect class="dg-box dg-warn" x="30" y="74" width="180" height="36" rx="10"/>
+            <text class="dg-text" x="120" y="92" text-anchor="middle" dominant-baseline="middle">한 번에 요청</text>
+            <path class="dg-line" d="M120 110 L120 122" marker-end="url(#oom-arr)"/>
+            <rect class="dg-box dg-warn" x="30" y="122" width="180" height="56" rx="10"/>
+            <text class="dg-text" x="120" y="140" text-anchor="middle" dominant-baseline="middle">OpenSearch</text>
+            <text class="dg-warn-text" x="120" y="162" text-anchor="middle" dominant-baseline="middle">Heap 급증</text>
+
+            <text class="dg-hl-text" x="4" y="206">변경 후</text>
+            <rect class="dg-box dg-accent" x="30" y="216" width="180" height="36" rx="10"/>
+            <text class="dg-text" x="120" y="234" text-anchor="middle" dominant-baseline="middle">전체 청크</text>
+            <path class="dg-line" d="M120 252 L120 264" marker-end="url(#oom-arr)"/>
+            <rect class="dg-box dg-accent" x="30" y="264" width="180" height="36" rx="10"/>
+            <text class="dg-text" x="120" y="282" text-anchor="middle" dominant-baseline="middle">최대 200건씩 분할</text>
+            <path class="dg-line" d="M120 300 L120 312" marker-end="url(#oom-arr)"/>
+            <rect class="dg-box dg-accent" x="30" y="312" width="180" height="56" rx="10"/>
+            <text class="dg-text" x="120" y="330" text-anchor="middle" dominant-baseline="middle">OpenSearch</text>
+            <text class="dg-hl-text" x="120" y="352" text-anchor="middle" dominant-baseline="middle">메모리 상한</text>
+          </svg>
+        </figure>
         <dl class="flow">
           <dt>문제</dt>
           <dd>지식 문서 업로드 중 OOM이 발생해 챗봇 서비스 전체가 응답하지 않음. 즉시 재기동으로 복구한 뒤 근본 원인 분석에 착수.</dd>
@@ -359,6 +403,27 @@
         </div>
         <h3>FCM 인증 방식 변경으로 발생한 글로벌 로그인 장애 2시간 내 복구</h3>
         <div class="result">장애 발생 후 2시간 내 전체 복구</div>
+        <figure class="diagram">
+          <svg viewBox="0 0 240 244" role="img" aria-labelledby="fcm-fig-title fcm-fig-desc">
+            <title id="fcm-fig-title">FCM 로그인 장애 해결 구조</title>
+            <desc id="fcm-fig-desc">기존 게임 서버(Java 8)에서 분리한 인증 서버(HTTP v1 · OAuth2)가 FCM으로 요청을 보낸다.</desc>
+            <defs>
+              <marker id="fcm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"/>
+              </marker>
+            </defs>
+            <rect class="dg-box" x="30" y="6" width="180" height="56" rx="10"/>
+            <text class="dg-text" x="120" y="28" text-anchor="middle" dominant-baseline="middle">기존 게임 서버</text>
+            <text class="dg-sub" x="120" y="48" text-anchor="middle" dominant-baseline="middle">Java 8</text>
+            <path class="dg-line" d="M120 62 L120 98" marker-end="url(#fcm-arr)"/>
+            <rect class="dg-box dg-accent" x="30" y="98" width="180" height="56" rx="10"/>
+            <text class="dg-hl-text" x="120" y="120" text-anchor="middle" dominant-baseline="middle">분리한 인증 서버</text>
+            <text class="dg-sub" x="120" y="140" text-anchor="middle" dominant-baseline="middle">HTTP v1 · OAuth2</text>
+            <path class="dg-line" d="M120 154 L120 190" marker-end="url(#fcm-arr)"/>
+            <rect class="dg-box" x="30" y="190" width="180" height="44" rx="10"/>
+            <text class="dg-text" x="120" y="212" text-anchor="middle" dominant-baseline="middle">FCM</text>
+          </svg>
+        </figure>
         <dl class="flow">
           <dt>문제</dt>
           <dd>Google FCM Legacy API 지원 종료로 로그인 과정의 푸시 토큰 등록이 실패해 전 세계 유저가 로그인하지 못하는 장애 발생.</dd>
