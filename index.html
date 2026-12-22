@@ -8,6 +8,13 @@
 <meta property="og:title" content="김명현 | 백엔드 개발자 포트폴리오">
 <meta property="og:description" content="장애 복구에서 멈추지 않고, 재발하지 않는 구조를 만드는 백엔드 개발자">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://luke-sage-kim.github.io/my_portfolio-/">
+<meta property="og:image" content="https://luke-sage-kim.github.io/my_portfolio-/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luke-sage-kim.github.io/my_portfolio-/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
@@ -281,6 +288,17 @@
   .toast.manual { pointer-events: auto; user-select: text; }
   .toast b { font-weight: 700; user-select: all; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast, .toast.show { transition: none; } }
+  /* 인쇄: 메뉴와 알림을 숨기고 흰 바탕에 검은 글자로 */
+  @media print {
+    :root { --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #222222; --subtle: #333333; --line: #999999; --accent: #0f766e; --accent-soft: #ffffff; --warn: #000000; --warn-soft: #ffffff; }
+    body { background: #fff; color: #000; }
+    nav, .toast, .case-link, .nav-cta { display: none !important; }
+    .case, .job, .glance > *, .proj-two .case, .result { break-inside: avoid; page-break-inside: avoid; }
+    .case, .job { box-shadow: none !important; }
+    .case-detail summary { display: none; }
+    a { color: #000; text-decoration: none; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -823,5 +841,21 @@
 })();
 </script>
 
-</body>
-</html>
+<script>
+// 인쇄할 때 접힌 사례를 모두 펼치고, 인쇄가 끝나면 원래대로 되돌린다
+(function () {
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [];
+    document.querySelectorAll('details').forEach(function (d) {
+      if (!d.open) { d.open = true; opened.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();
+</script>
+
+</body></html>
