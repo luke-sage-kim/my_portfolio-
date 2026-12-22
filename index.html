@@ -257,6 +257,7 @@
   .dg-money .dg-row2 .dg-box { flex: 1 0 auto; }
   .dg-money .dg-row2 .dg-arrow { height: 26px; }
   .dg-money .dg-row2 .dg-dash::before { height: 26px; }
+  .dg-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
   @media (max-width: 360px) { nav ul { gap: 16px; } }
 
   /* etc */
@@ -660,7 +661,7 @@
         <div class="case-top">
           <span class="tag">개인 프로젝트</span>
           <span class="tag gray">2024.05 – 2025.05</span>
-          <span class="tag gray">Spring Boot · React · AWS</span>
+          <span class="tag gray">Spring Boot · React · MySQL · AWS</span>
         </div>
         <h3>Milkys: 밴드 합주 일정과 녹음을 관리하는 그룹웨어</h3>
         <dl class="flow">
@@ -668,6 +669,24 @@
           <dt>구현</dt><dd><ul><li>곡·게시판·갤러리·녹음이 댓글·추천 테이블을 함께 쓰도록 설계</li><li>조회수를 DB에서 바로 증가시켜 동시 요청 시 누락 방지</li></ul></dd>
           <dt>배운 점</dt><dd>음원 저장 비용이 커져 서비스를 종료했고, 설계 단계에서 저장 용량과 비용을 먼저 따져야 한다는 점을 배웠습니다.</dd>
         </dl>
+        <figure class="diagram dg-money" role="img" aria-label="사용자 브라우저는 CloudFront를 거쳐 S3의 React 화면과 녹음 파일을 받고, API 요청은 EC2의 Spring Boot로 보낸다. Spring Boot는 RDS MySQL에 데이터를 저장하고 녹음 파일을 S3에 업로드한다.">
+          <div class="dg-flow dg-stack"><span class="dg-box">사용자 브라우저</span></div>
+          <div class="dg-row2">
+            <div class="dg-flow dg-stack">
+              <span class="dg-arrow"></span>
+              <span class="dg-box">CloudFront<small>화면 · 녹음 전달</small></span>
+              <span class="dg-arrow"></span>
+              <span class="dg-box">S3<small>React 빌드 · 녹음 파일</small></span>
+            </div>
+            <div class="dg-flow dg-stack">
+              <span class="dg-arrow"></span>
+              <span class="dg-box">EC2<small>Spring Boot · JPA</small></span>
+              <span class="dg-arrow"></span>
+              <span class="dg-box">RDS<small>MySQL</small></span>
+            </div>
+          </div>
+          <p class="dg-note">녹음 파일은 EC2가 S3에 올리고, 재생은 CloudFront로 전달</p>
+        </figure>
         <div class="links">
           <a class="btn" href="https://github.com/luke-sage-kim/Milkys" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
