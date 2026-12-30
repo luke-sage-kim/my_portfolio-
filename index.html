@@ -325,9 +325,9 @@
     <div class="profile-meta">
       <span class="name">김명현</span>
       <span class="role">백엔드 개발자 · 개발 경력 약 4년</span>
-      <div class="badges"><span class="tag gray">Java / Spring</span><span class="tag gray">서울·경기 근무 가능</span></div>
+      <div class="badges"><span class="tag gray">Java / Spring</span><span class="tag gray">Python · 생성형 AI</span><span class="tag gray">서울·경기 근무 가능</span></div>
     </div>
-    <p class="eyebrow">Backend Developer · Java / Spring</p>
+    <p class="eyebrow">Backend Developer · Java / Spring · Python · 생성형 AI 서비스</p>
     <h1>장애 복구에서 멈추지&nbsp;않고,<br><em>재발하지 않는 구조</em>를&nbsp;만드는<br>백엔드 개발자&nbsp;김명현입니다.</h1>
     <p class="lead">
       보험 문서 자동화 솔루션, 한국·북미·유럽·일본·아시아 서버로 운영하는 글로벌 모바일 RPG 게임 서버, 대기업 사내 AX 서비스(RAG 챗봇·AI Agent)까지
@@ -339,7 +339,6 @@
     </div>
     <div class="links">
       <button type="button" class="btn primary" data-copy-email title="클릭하면 메일 주소가 복사됩니다">✉ kmh950618@naver.com</button>
-      <a class="btn" href="tel:010-4628-5147">☎ 010-4628-5147</a>
       <a class="btn" href="https://github.com/luke-sage-kim" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
@@ -355,6 +354,7 @@
         <ul>
           <li><b>9종 단독 운영</b>RAG 챗봇·AI Agent 등 사내 AX 서비스를 인수인계 후 혼자 운영</li>
           <li><b><a href="#case-oom">OOM 장애 재발 0건</a></b>챗봇 전체를 멈춘 장애를 근본 원인부터 해결</li>
+          <li><b><a href="#case-dedup">LLM 중복 제거 배치 개발</a></b>테이블 설계부터 모델·프롬프트 관리 기능까지</li>
           <li><b>취약점 2,300건 조치</b>14개 프로젝트 전수 점검, High 등급 전량 해소</li>
         </ul>
         <a class="more" href="#job-ai">자세히 보기 ↓</a>
@@ -373,7 +373,7 @@
       <article class="gcard">
         <span class="period">2023.08 – 2025.07</span>
         <h3>보험 문서 자동화 솔루션</h3>
-        <span class="org">㈜메인라인 · 솔루션1팀</span>
+        <span class="org">㈜메인라인 · 솔루션수행1팀</span>
         <ul>
           <li><b>보험사 5곳 구축</b>생명보험 3개사·손해보험 2개사 약관·산출방법서 분석</li>
           <li><b>분석 시간 3시간 → 5분</b>약관 602건을 16개 패턴으로 공통화</li>
@@ -392,7 +392,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>핵심 문제 해결 사례</h2>
-      <p>장애와 성능 문제를 원인부터 해결한 대표 사례입니다.</p>
+      <p>장애, 성능, AI 서비스 문제를 해결한 대표 사례입니다.</p>
     </div>
 
     <div class="cases">
@@ -418,6 +418,58 @@
             <ul>
               <li>최대 200건 단위 분할(Bulk) 적재로 바꿔 메모리 사용량에 상한을 둠</li>
               <li>임베딩 실패 시 문서가 "업로드 중"으로 고착되던 문제에 실패 상태 처리 로직을 추가해 사용자가 재시도할 수 있게 함</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+      <article class="case" id="case-dedup">
+        <div class="case-top">
+          <span class="tag">설계 → 적용</span>
+          <span class="tag gray">사내 AX 서비스 · 2026</span>
+          <span class="tag gray">Java · Spring · MariaDB · LLM</span>
+        </div>
+        <h3>LLM 기반 뉴스 중복 제거 배치와 LLM 관리 기능을 테이블 설계부터 개발</h3>
+        <div class="result">기사 150건 중 중복 43건을 걸러 대표 기사 107건 선별 · 판정 13.7초, 1회 약 $0.002 (배치 실행 로그 1회 기준)</div>
+        <figure class="diagram" role="img" aria-label="크롤링이 끝나면 자바 배치가 기사 150건을 적재하고, LLM이 한 번에 중복을 판정한 뒤, 코드로 검증·보정해 대표 기사만 화면에 송출하는 구조">
+          <div class="dg-flow"><span class="dg-box">크롤링 완료<small>Jenkins</small></span><span class="dg-arrow"></span><span class="dg-box">기사 적재<small>카테고리별 50건</small></span><span class="dg-arrow"></span><span class="dg-box dg-key">LLM 중복 판정<small>150건 1회 호출</small></span><span class="dg-arrow"></span><span class="dg-box">검증 · 보정<small>Java</small></span><span class="dg-arrow"></span><span class="dg-box">대표 기사 송출</span></div>
+        </figure>
+        <dl class="flow">
+          <dt>문제</dt>
+          <dd>기존 크롤링 서비스에는 중복 기사를 거르는 기능이 없어, 화면 45자리 중 7자리가 이미 나온 뉴스로 채워짐.</dd>
+          <dt>설계</dt>
+          <dd>
+            <ul>
+              <li>모델, 프롬프트, 판정 설정, 실행 이력, 판정 결과를 5개 테이블로 분리</li>
+              <li>실행 이력이 설정을 참조하게 해, 어떤 모델과 프롬프트로 나온 결과인지 추적 가능</li>
+            </ul>
+          </dd>
+          <dt>구현</dt>
+          <dd>
+            <ul>
+              <li>3개 카테고리 기사를 한 번에 판정해 카테고리 사이의 중복까지 제거</li>
+              <li>LLM 응답의 중복 ID, 없는 ID, 형식 오류를 코드로 보정하고, 대표 기사가 부족한 카테고리는 범위를 넓혀 다시 판정</li>
+              <li>판정이 성공했을 때만 결과를 교체해, 실패해도 직전 정상 결과를 계속 송출</li>
+              <li>관리자 화면에서 모델·프롬프트·판정 설정을 관리해, 코드 수정 없이 교체 가능</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+      <article class="case" id="case-rag">
+        <div class="case-top">
+          <span class="tag">AI 답변 품질</span>
+          <span class="tag gray">사내 AX 서비스 · 2026</span>
+          <span class="tag gray">RAG · LLM</span>
+        </div>
+        <h3>RAG 지식챗봇 멀티턴 답변 품질과 금칙어 필터 개선</h3>
+        <div class="result">멀티턴 후속 질문 오답 사례 23.3% 해소 · 금칙어 오탐 개선 · 초성 우회 탐지 추가</div>
+        <dl class="flow">
+          <dt>문제</dt>
+          <dd>앞선 질문에 이어지는 후속 질문에서 오답이 발생. 금칙어 필터는 정상 질문을 잘못 차단하거나 초성으로 바꾼 우회 입력을 잡지 못함.</dd>
+          <dt>조치</dt>
+          <dd>
+            <ul>
+              <li>이전 질문의 검색 메타데이터를 컨텍스트에 포함해 후속 질문의 맥락이 이어지도록 개선</li>
+              <li>금칙어 필터의 오탐을 제거하고 초성 우회 탐지를 추가</li>
             </ul>
           </dd>
         </dl>
@@ -529,13 +581,14 @@
           <summary>문제·조치 보기</summary>
         <dl class="flow">
           <dt>문제</dt>
-          <dd>관계사 보안팀의 외부 트래픽 차단 경보, 기사 1건의 예외로 전체 업로드가 취소되는 구조, 수작업 뉴스 검수.</dd>
+          <dd>관계사 보안팀의 외부 트래픽 차단 경보, 기사 1건의 예외로 전체 업로드가 취소되는 구조, 수작업 뉴스 검수, 대상 사이트 개편에 따른 수집 중단.</dd>
           <dt>조치</dt>
           <dd>
             <ul>
               <li>크롤링 브라우저(Chromium) 내부 푸시 모듈의 외부 통신이 원인임을 밝혀 차단</li>
               <li>예외가 난 기사만 건너뛰고, 네트워크 지연에 대비해 최대 3회 재시도 추가</li>
               <li>크롤링 → LLM 관련성 판별 → 결과 리포트 메일 발송 파이프라인 개발</li>
+              <li>대상 사이트 HTML 구조 변경으로 자사·관계사 뉴스 수집이 중단된 장애를 당일 복구</li>
             </ul>
           </dd>
         </dl>
@@ -560,14 +613,15 @@
         <p class="summary">RAG 지식챗봇, AI Agent 4종, 뉴스 크롤링 WAS, LLM 리포트 메일링, 사내 포털 등 AX 서비스 9종을 인수인계 후 단독 운영</p>
         <ul>
           <li>RAG 지식챗봇 OOM 장애 근본 해결, 업로드 한도 <strong>180MB → 300MB+</strong> <a class="case-link" href="#case-oom">사례 보기</a></li>
+          <li>중복 뉴스를 거르지 못하던 크롤링 서비스에 LLM 기반 중복 제거 Java 배치와 모델·프롬프트·설정 관리 기능을 테이블 설계부터 개발·적용, 150건 중 중복 <strong>43건</strong> 제거 <a class="case-link" href="#case-dedup">사례 보기</a></li>
           <li>퇴사자 리소스 처리 기능 기획·개발·배포 단독 수행, 방치 리소스 <strong>204건</strong> 전량 이관 <a class="case-link" href="#case-offboarding">사례 보기</a></li>
           <li>Sparrow로 14개 프로젝트 전수 점검, 취약점 <strong>2,300건</strong> 조치(High 전량 해소). Spring Boot·Tomcat·Next.js·Python 3.10 → 3.13 업그레이드와 의존성 충돌 해결</li>
-          <li>멀티턴 후속 질문 오답 개선(이전 질문 검색 메타데이터를 컨텍스트에 포함), 금칙어 필터 오탐 제거 및 초성 우회 탐지 추가</li>
+          <li>멀티턴 후속 질문 오답 개선(이전 질문 검색 메타데이터를 컨텍스트에 포함)으로 오답 사례 <strong>23.3%</strong> 해소, 금칙어 필터 오탐 제거 및 초성 우회 탐지 추가 <a class="case-link" href="#case-rag">사례 보기</a></li>
           <li>정적 HTML 기반 AI Agent 소개 사이트를 React로 전환, 콘텐츠를 JSON으로 분리하고 PR 빌드 시 자동 검증 도입 → 에이전트 <strong>28개</strong> 등록, 월 평균 방문자 150명</li>
           <li>GPT-4 지원 종료 대응으로 LLM 리포트 서비스를 신규 모델로 마이그레이션, 프롬프트 재설계로 JSON 출력 오류 해결</li>
         </ul>
         <div class="stack">
-          <span class="tag gray">Java</span><span class="tag gray">Spring Boot</span><span class="tag gray">Python</span><span class="tag gray">React</span><span class="tag gray">Next.js</span><span class="tag gray">OpenSearch</span><span class="tag gray">LLM</span><span class="tag gray">Jenkins</span><span class="tag gray">GitHub Actions</span><span class="tag gray">Docker</span>
+          <span class="tag gray">Java</span><span class="tag gray">Spring Boot</span><span class="tag gray">Python</span><span class="tag gray">React</span><span class="tag gray">Next.js</span><span class="tag gray">MariaDB</span><span class="tag gray">OpenSearch</span><span class="tag gray">LLM</span><span class="tag gray">Jenkins</span><span class="tag gray">GitHub Actions</span><span class="tag gray">Kubernetes</span><span class="tag gray">Docker</span>
         </div>
       </div>
     </div>
@@ -592,7 +646,7 @@
     </div>
 
     <div class="job" id="job-insurance">
-      <div class="when"><b>2023.08 – 2025.07</b>㈜메인라인 · 주임<br>솔루션1팀</div>
+      <div class="when"><b>2023.08 – 2025.07</b>㈜메인라인 · 주임<br>솔루션수행1팀</div>
       <div>
         <h3>보험사 기초서류(약관·산출방법서) 자동 분석 솔루션</h3>
         <p class="summary">생명보험 3개사·손해보험 2개사 대상 문서 파싱·데이터 추출 시스템 구축. 요건 정의부터 개발, 검증, 운영 서버 관리까지 담당</p>
@@ -734,11 +788,11 @@
     </div>
     <div class="skills">
       <div class="skill"><h3>Backend</h3><p>Java, Spring Boot, JPA, MyBatis, Python, FastAPI, REST API, Protocol Buffers</p></div>
-      <div class="skill"><h3>Database · Search</h3><p>MySQL, Oracle, Redis, MongoDB, PostgreSQL, OpenSearch / Elasticsearch</p></div>
+      <div class="skill"><h3>Database · Search</h3><p>MySQL, MariaDB, Oracle, Redis, MongoDB, PostgreSQL, OpenSearch / Elasticsearch</p></div>
       <div class="skill"><h3>AI</h3><p>RAG, LLM 연동(GPT, Gemini), 임베딩 모델(Qwen), 프롬프트 설계, OCR</p></div>
       <div class="skill"><h3>AI Ops (운영·사용 경험)</h3><p>LangGraph, LiteLLM, Langfuse, Grafana, Loki, Argo CD, MinIO</p></div>
       <div class="skill"><h3>Frontend</h3><p>React, Next.js, JavaScript</p></div>
-      <div class="skill"><h3>Infra · DevOps</h3><p>AWS(EC2, EBS, RDS), Azure(로그 분석), Docker, Jenkins, GitHub Actions, ELK Stack</p></div>
+      <div class="skill"><h3>Infra · DevOps</h3><p>AWS(EC2, EBS, RDS), Azure(로그 분석), Kubernetes, Docker, Jenkins, GitHub Actions, ELK Stack</p></div>
       <div class="skill"><h3>Tools · Security</h3><p>Git, Sparrow(보안 진단), Selenium, DBeaver</p></div>
       <div class="skill"><h3>Domain</h3><p>보험(약관 분석, 보험사 5곳), 회계(복식부기), AI 서비스 운영, 게임 서버</p></div>
     </div>
@@ -755,11 +809,11 @@
       <div>
         <h3 class="small">자격증</h3>
         <ul class="list-plain">
-          <li><span>산업안전기사</span><span>2026.12</span></li>
           <li><span>SQL 개발자(SQLD)</span><span>2024.04</span></li>
           <li><span>정보처리기사</span><span>2023.11</span></li>
-          <li><span>세무사 1차 합격</span><span>2021.05</span></li>
+          <li><span>세무사 1차 합격</span><span>2021.06</span></li>
           <li><span>재경관리사</span><span>2017.12</span></li>
+          <li><span>산업안전기사</span><span>2026.12</span></li>
         </ul>
       </div>
       <div>
@@ -781,7 +835,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 김명현</span>
-    <span>010-4628-5147 · <a href="mailto:kmh950618@naver.com">kmh950618@naver.com</a> · <a href="https://github.com/luke-sage-kim" target="_blank" rel="noopener">github.com/luke-sage-kim</a></span>
+    <span><a href="mailto:kmh950618@naver.com">kmh950618@naver.com</a> · <a href="https://github.com/luke-sage-kim" target="_blank" rel="noopener">github.com/luke-sage-kim</a></span>
   </div>
 </footer>
 
